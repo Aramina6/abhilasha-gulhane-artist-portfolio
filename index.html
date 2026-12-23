@@ -306,8 +306,7 @@
                 <p class="max-w-2xl text-[15px] text-[#555] leading-relaxed">
                     Seven acrylic paintings capturing the quiet details of vineyard life, soil, and natural rhythm.
                 </p>
-                <div id="vineyard-row-a" class="grid grid-cols-4 gap-3 sm:gap-6 mt-6"></div>
-                <div id="vineyard-row-b" class="grid grid-cols-3 gap-3 sm:gap-6 mt-6"></div>
+                <div id="vineyard-row" class="grid grid-cols-4 gap-3 sm:gap-6 mt-6"></div>
             </div>
 
             <div>
@@ -580,8 +579,7 @@
 
         function renderWineEarth() {
             const start = artworks.length - wineWorks.length;
-            renderImageRow('vineyard-row-a', wineWorks.slice(0, 4), start);
-            renderImageRow('vineyard-row-b', wineWorks.slice(4, 7), start + 4);
+            renderImageRow('vineyard-row', wineWorks.slice(0, 7), start);
             renderImageRow('harvest-row', wineWorks.slice(7), start + 7);
         }
 
