@@ -306,6 +306,8 @@
                 <p class="max-w-2xl text-[15px] text-[#555] leading-relaxed">
                     Seven acrylic paintings capturing the quiet details of vineyard life, soil, and natural rhythm.
                 </p>
+                <div id="vineyard-row-a" class="grid grid-cols-4 gap-3 sm:gap-6 mt-6"></div>
+                <div id="vineyard-row-b" class="grid grid-cols-3 gap-3 sm:gap-6 mt-6"></div>
             </div>
 
             <div>
@@ -318,6 +320,7 @@
                 <p class="max-w-2xl text-[15px] text-[#555] leading-relaxed">
                     Three acrylic paintings bringing together the open landscape, agriculture, and the warmth of community gathering.
                 </p>
+                <div id="harvest-row" class="grid grid-cols-3 gap-3 sm:gap-6 mt-6"></div>
             </div>
         </div>
     </section>
@@ -484,7 +487,20 @@
             }
         ];
 
-        const artworks = collectionOneFormats.flatMap(format => format.works);
+        const wineWorks = [
+            { src: 'images/wine-earth/vineyard-01.jpg', title: 'Vineyard Impressions', description: 'Seven acrylic paintings capturing the quiet details of vineyard life, soil, and natural rhythm.', series: 'Wine, Earth, and Gathering · Collection 2026' },
+            { src: 'images/wine-earth/vineyard-02.jpg', title: 'Vineyard Impressions', description: 'Seven acrylic paintings capturing the quiet details of vineyard life, soil, and natural rhythm.', series: 'Wine, Earth, and Gathering · Collection 2026' },
+            { src: 'images/wine-earth/vineyard-03.jpg', title: 'Vineyard Impressions', description: 'Seven acrylic paintings capturing the quiet details of vineyard life, soil, and natural rhythm.', series: 'Wine, Earth, and Gathering · Collection 2026' },
+            { src: 'images/wine-earth/vineyard-04.jpg', title: 'Vineyard Impressions', description: 'Seven acrylic paintings capturing the quiet details of vineyard life, soil, and natural rhythm.', series: 'Wine, Earth, and Gathering · Collection 2026' },
+            { src: 'images/wine-earth/vineyard-05.jpg', title: 'Vineyard Impressions', description: 'Seven acrylic paintings capturing the quiet details of vineyard life, soil, and natural rhythm.', series: 'Wine, Earth, and Gathering · Collection 2026' },
+            { src: 'images/wine-earth/vineyard-06.jpg', title: 'Vineyard Impressions', description: 'Seven acrylic paintings capturing the quiet details of vineyard life, soil, and natural rhythm.', series: 'Wine, Earth, and Gathering · Collection 2026' },
+            { src: 'images/wine-earth/vineyard-07.jpg', title: 'Vineyard Impressions', description: 'Seven acrylic paintings capturing the quiet details of vineyard life, soil, and natural rhythm.', series: 'Wine, Earth, and Gathering · Collection 2026' },
+            { src: 'images/wine-earth/harvest-01.jpg', title: 'Harvest Expressions', description: 'Three acrylic paintings bringing together the open landscape, agriculture, and the warmth of community gathering.', series: 'Wine, Earth, and Gathering · Collection 2026' },
+            { src: 'images/wine-earth/harvest-02.jpg', title: 'Harvest Expressions', description: 'Three acrylic paintings bringing together the open landscape, agriculture, and the warmth of community gathering.', series: 'Wine, Earth, and Gathering · Collection 2026' },
+            { src: 'images/wine-earth/harvest-03.jpg', title: 'Harvest Expressions', description: 'Three acrylic paintings bringing together the open landscape, agriculture, and the warmth of community gathering.', series: 'Wine, Earth, and Gathering · Collection 2026' }
+        ];
+
+        const artworks = collectionOneFormats.flatMap(format => format.works).concat(wineWorks);
 
         let currentIndex = 0;
         let keyHandlerAttached = false;
@@ -546,12 +562,36 @@
             }).join('');
         }
 
+        function renderImageRow(containerId, works, startIndex) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = works.map((work, offset) => {
+                const index = startIndex + offset;
+                return `
+                    <div onclick="openLightbox(${index})" class="portfolio-card group" title="Click to enlarge">
+                        <div class="art-frame">
+                            <img src="${work.src}" alt="${work.title} by Abhilasha Gulhane"
+                                 loading="lazy" decoding="async"
+                                 class="transition-opacity duration-300 group-hover:opacity-95">
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderWineEarth() {
+            const start = artworks.length - wineWorks.length;
+            renderImageRow('vineyard-row-a', wineWorks.slice(0, 4), start);
+            renderImageRow('vineyard-row-b', wineWorks.slice(4, 7), start + 4);
+            renderImageRow('harvest-row', wineWorks.slice(7), start + 7);
+        }
+
         function updateLightboxDisplay() {
             const art = artworks[currentIndex];
             const img = document.getElementById('lightbox-image');
             document.getElementById('lightbox-title').textContent = art.title;
-            document.getElementById('lightbox-meta').textContent = art.meta;
+            document.getElementById('lightbox-meta').textContent = art.meta || '';
             document.getElementById('lightbox-description').textContent = art.description;
+            document.getElementById('lightbox-context').textContent = art.series || 'Human Mind and Technology Ecosystem · Collection 2026';
             const onView = document.getElementById('lightbox-onview');
             onView.replaceChildren();
             if (art.onView) {
@@ -603,6 +643,7 @@
 
         window.onload = function () {
             renderCollectionOne();
+            renderWineEarth();
             const slug = new URLSearchParams(location.search).get('work');
             if (!slug) return;
             const index = artworks.findIndex(work => work.slug === slug);
