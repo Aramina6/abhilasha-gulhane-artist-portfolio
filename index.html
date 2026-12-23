@@ -108,6 +108,21 @@
             color: #999;
             font-weight: 500;
         }
+
+        .listen-btn {
+            margin-top: 1.25rem;
+            border: 1px solid #d9d3c8;
+            background: transparent;
+            color: #333;
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .listen-btn:hover { color: #000; border-color: #222; }
     </style>
 </head>
 <body class="bg-[#f9f7f4] text-[#222]">
@@ -177,8 +192,9 @@
                 <div class="md:col-span-4 mb-8 md:mb-0">
                     <div class="section-title mb-2">About</div>
                     <div class="serif text-4xl font-semibold tracking-tight leading-none">Abhilasha Gulhane</div>
+                    <button type="button" class="listen-btn" data-read="about-copy" hidden>Listen</button>
                 </div>
-                <div class="md:col-span-8 max-w-2xl text-[15.2px] text-[#333] leading-relaxed space-y-5">
+                <div id="about-copy" class="md:col-span-8 max-w-2xl text-[15.2px] text-[#333] leading-relaxed space-y-5">
                     <p>
                         Abhilasha Gulhane is a visual artist working in acrylic on canvas in San Francisco, California. Her paintings center on the human brain, exploring the emotions people experience across solitude, nature, community, and modern technology. Using monochromatic and bichromatic palettes—earth browns for ground and soil, blues for water and sky—her work reflects how inner states of feeling sit alongside California’s landscapes and the realities of everyday life in San Francisco. Her paintings <a href="index.html?work=mind-garden" class="hover:text-black"><em>Mind Garden</em></a> and <a href="index.html?work=between-worlds" class="hover:text-black"><em>Between Worlds</em></a> are currently on view in the group exhibition <a href="#exhibitions" class="hover:text-black"><em>WONDERLAND</em></a> at The Drawing Room in San Francisco (November 14, 2026 – January 10, 2027).
                     </p>
@@ -196,8 +212,9 @@
                 <div class="md:col-span-4 mb-8 md:mb-0">
                     <div class="section-title mb-2">Statement</div>
                     <div class="serif text-4xl font-semibold tracking-tight leading-tight">Artist Statement</div>
+                    <button type="button" class="listen-btn" data-read="statement-copy" hidden>Listen</button>
                 </div>
-                <div class="md:col-span-8 max-w-2xl text-[15.2px] text-[#333] leading-relaxed space-y-5">
+                <div id="statement-copy" class="md:col-span-8 max-w-2xl text-[15.2px] text-[#333] leading-relaxed space-y-5">
                     <p>
                         My paintings come from a deeply contemplative inner world and a daily practice of paying close attention to human emotion. Inspired by life in San Francisco and across California, I focus on what happens inside the mind across the different spaces we inhabit. At the center of each painting is a brain, used as a vessel to hold those internal states and give physical form to what people feel when they overthink, search for meaning, or try to stay grounded.
                     </p>
@@ -648,6 +665,69 @@
             if (index >= 0) openLightbox(index);
         };
         window.AG_openArtwork = openLightbox;
+    </script>
+    <script>
+        (function () {
+            if (!window.speechSynthesis) return;
+            const buttons = document.querySelectorAll('.listen-btn');
+            let active = null;
+
+            function englishVoice() {
+                const voices = speechSynthesis.getVoices();
+                return voices.find(v => /en-US/i.test(v.lang) && /natural|aria|jenny|samantha|google/i.test(v.name))
+                    || voices.find(v => /en-US/i.test(v.lang))
+                    || voices.find(v => /^en/i.test(v.lang))
+                    || null;
+            }
+
+            function sentences(root) {
+                const text = Array.from(root.querySelectorAll('p')).map(p => p.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' ');
+                return (text.match(/[^.!?]+[.!?]+(?:["”’)]*)|[^.!?]+$/g) || []).map(s => s.trim()).filter(Boolean);
+            }
+
+            function reset(button) {
+                button.textContent = 'Listen';
+                button.setAttribute('aria-pressed', 'false');
+            }
+
+            function stop() {
+                speechSynthesis.cancel();
+                if (active) reset(active);
+                active = null;
+            }
+
+            function speak(button) {
+                const root = document.getElementById(button.dataset.read);
+                if (!root) return;
+                if (active === button) {
+                    stop();
+                    return;
+                }
+                stop();
+                const parts = sentences(root);
+                if (!parts.length) return;
+                const voice = englishVoice();
+                active = button;
+                button.textContent = 'Stop';
+                button.setAttribute('aria-pressed', 'true');
+                parts.forEach((part, i) => {
+                    const utterance = new SpeechSynthesisUtterance(part);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.95;
+                    if (voice) utterance.voice = voice;
+                    utterance.onerror = () => { if (active === button) stop(); };
+                    if (i === parts.length - 1) utterance.onend = () => { if (active === button) stop(); };
+                    speechSynthesis.speak(utterance);
+                });
+            }
+
+            buttons.forEach(button => {
+                button.hidden = false;
+                button.setAttribute('aria-pressed', 'false');
+                button.addEventListener('click', () => speak(button));
+            });
+            speechSynthesis.getVoices();
+        })();
     </script>
 </body>
 </html>
