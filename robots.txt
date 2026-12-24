@@ -1,0 +1,45 @@
+# abhilashagulhane.com
+# Paintings stay discoverable. Brand assets stay out of Google Images.
+
+# Normal search engines (Google, Bing, DuckDuckGo, etc.)
+User-agent: *
+Allow: /
+Disallow: /brand/
+Disallow: /downloads/
+
+# Keep standalone Symbol #1 brand files out of Google Images.
+# Painting images under /images/ remain allowed.
+User-agent: Googlebot-Image
+Allow: /images/
+Disallow: /brand/
+Disallow: /downloads/
+
+User-agent: BingPreview
+Disallow: /brand/
+
+# AI training crawlers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+Sitemap: https://abhilashagulhane.com/sitemap.xml
