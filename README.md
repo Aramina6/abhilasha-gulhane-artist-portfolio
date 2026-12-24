@@ -64,4 +64,4 @@ Edit `index.html` or `cv.html`, replace images, commit, push. GitHub Pages deplo
 
 © 2026 Abhilasha Gulhane. All rights reserved.
 
-For inquiries: abhilashagulhane111@gmail.com | +1 650 602 8740 | Instagram @abhilasha.sfart
+For inquiries: abhilashagulhane111@gmail.com | Instagram @abhilasha.sfart
