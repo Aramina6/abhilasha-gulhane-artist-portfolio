@@ -1,0 +1,13 @@
+{
+  "name": "Abhilasha Gulhane | Visual Artist",
+  "short_name": "Abhilasha Gulhane",
+  "description": "Contemporary acrylic paintings and custom art commissions for interiors.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f9f7f4",
+  "theme_color": "#f9f7f4",
+  "icons": [
+    { "src": "/brand/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
