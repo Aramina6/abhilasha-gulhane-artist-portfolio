@@ -42,6 +42,19 @@
             vertical-align: bottom;
         }
 
+        .art-scale {
+            position: relative;
+            width: 100%;
+        }
+
+        .art-scale img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
         .nav-link {
             position: relative;
             transition: color 0.15s ease;
@@ -425,7 +438,9 @@
                 label: 'Monument Canvases',
                 measure: '24 × 36 in',
                 note: 'Grand vertical format',
-                gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+                layoutClass: 'flex flex-wrap items-start gap-8',
+                cardWidth: 'calc((100% - 4rem) / 3)',
+                frameRatio: '24 / 36',
                 works: [
                     {
                         src: 'images/collection-1/monument/monument-01.jpg',
@@ -452,7 +467,9 @@
                 label: 'Horizon Triptych',
                 measure: '12 × 36 in per panel · three panels',
                 note: 'Three separate paintings',
-                gridClass: 'grid-cols-1 sm:grid-cols-3',
+                layoutClass: 'flex flex-wrap items-start gap-8',
+                cardWidth: 'calc((100% - 4rem) / 6)',
+                frameRatio: '12 / 36',
                 works: [
                     {
                         src: 'images/collection-1/horizon/horizon-panel-1.jpg',
@@ -479,7 +496,9 @@
                 label: 'Intimate Studies',
                 measure: '18 × 24 in',
                 note: 'Studio-scale format',
-                gridClass: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+                layoutClass: 'flex flex-wrap items-start gap-8',
+                cardWidth: 'calc((100% - 4rem) / 4)',
+                frameRatio: '18 / 24',
                 works: [
                     {
                         src: 'images/collection-1/intimate/intimate-01.jpg',
@@ -554,9 +573,13 @@
                 const story = format.id === 'horizon'
                     ? `<p class="mt-2 text-[13.5px] text-[#444] leading-relaxed">${work.description}</p>`
                     : '';
+                const frame = format.frameRatio
+                    ? `art-frame art-scale mb-3" style="aspect-ratio:${format.frameRatio}`
+                    : 'art-frame mb-3';
+                const width = format.cardWidth ? ` style="width:${format.cardWidth};flex:0 0 auto"` : '';
                 return `
-                    <div onclick="openLightbox(${index})" class="portfolio-card group" ${work.slug ? `id="artwork-${work.slug}"` : ''} title="Click to enlarge">
-                        <div class="art-frame mb-3">
+                    <div onclick="openLightbox(${index})" class="portfolio-card group"${width} ${work.slug ? `id="artwork-${work.slug}"` : ''} title="Click to enlarge">
+                        <div class="${frame}">
                             <img src="${work.src}" alt="${work.title} by Abhilasha Gulhane"
                                  loading="${eager ? 'eager' : 'lazy'}"
                                  decoding="async"
@@ -587,7 +610,7 @@
                         </div>
                         <div class="text-xs text-[#999]">${format.note}</div>
                     </div>
-                    <div class="grid ${format.gridClass} gap-8">
+                    <div class="${format.layoutClass || 'grid ' + format.gridClass + ' gap-8'}">
                         ${cards}
                     </div>
                 </div>
