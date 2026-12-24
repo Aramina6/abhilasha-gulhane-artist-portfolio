@@ -1,6 +1,6 @@
 # Abhilasha Gulhane — Artist Portfolio
 
-Public site for **selected work, 2026**: *Metaphor of the Mind: Consciousness, Nature, Innovation* and *Sacred Table: Wine, Earth, and Gathering*.
+Public site for **selected work, 2026**: *Metaphor of the Mind: Thought, Nature, Innovation* and *Sacred Table: Wine, Earth, and Gathering*.
 
 Live: https://abhilashagulhane.com  
 GitHub Pages fallback: https://Aramina6.github.io/abhilasha-gulhane-artist-portfolio/
@@ -64,4 +64,4 @@ Edit `index.html` or `cv.html`, replace images, commit, push. GitHub Pages deplo
 
 © 2026 Abhilasha Gulhane. All rights reserved.
 
-For inquiries: abhilashagulhane111@gmail.com | +1 650 602 8740 | Instagram @abhilasha.sfart
+For inquiries: abhilashagulhane111@gmail.com | Instagram @abhilasha.sfart

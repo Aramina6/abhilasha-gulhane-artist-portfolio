@@ -141,7 +141,7 @@ def make_cv():
     y -= 8
     c.setFillColor(MUTED)
     c.setFont("Times-Roman", 9)
-    note = "Inventory (title, year, medium, size, availability) on request. Prices not listed on the public site."
+    note = "Inventory (title, year, medium, size, availability) on request."
     c.drawString(0.7 * inch, y, note)
     c.save()
 

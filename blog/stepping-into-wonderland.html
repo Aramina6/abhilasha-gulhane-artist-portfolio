@@ -3,8 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stepping into Wonderland — Abhilasha Gulhane</title>
+    <title>Stepping into Wonderland | Abhilasha Gulhane</title>
     <meta name="description" content="Abhilasha Gulhane on her debut gallery exhibition, WONDERLAND at The Drawing Room in San Francisco, with Mind Garden and Between Worlds on view through January 10, 2027.">
+    <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#f9f7f4">
+    <link rel="canonical" href="https://abhilashagulhane.com/blog/stepping-into-wonderland.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Abhilasha Gulhane">
+    <meta property="og:title" content="Stepping into Wonderland | Abhilasha Gulhane">
+    <meta property="og:description" content="Contemporary acrylic paintings and custom art commissions for interiors. Calming earth and water palettes exploring thought, nature, and modern life.">
+    <meta property="og:url" content="https://abhilashagulhane.com/blog/stepping-into-wonderland.html">
+    <meta property="og:image" content="https://abhilashagulhane.com/brand/open-graph-1200x630.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Abhilasha Gulhane, contemporary acrylic paintings, San Francisco">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stepping into Wonderland | Abhilasha Gulhane">
+    <meta name="twitter:description" content="Contemporary acrylic paintings and custom art commissions for interiors. Calming earth and water palettes exploring thought, nature, and modern life.">
+    <meta name="twitter:image" content="https://abhilashagulhane.com/brand/open-graph-1200x630.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -30,12 +51,24 @@
             text-transform: uppercase;
             color: #666;
         }
+        img.artwork-img {
+            -webkit-user-drag: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
     </style>
 </head>
 <body class="bg-[#f9f7f4] text-[#222]">
     <nav class="bg-[#f9f7f4]/95 backdrop-blur border-b border-[#e8e4dc] sticky top-0 z-50">
         <div class="max-w-5xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <a href="../index.html" class="serif text-2xl tracking-tight font-bold">Abhilasha Gulhane</a>
+            <a href="../index.html" class="flex items-center gap-x-2.5 serif text-2xl tracking-tight font-bold" aria-label="Abhilasha Gulhane, home">
+                <img src="/brand/sticky-nav-64x64.png"
+                     srcset="/brand/sticky-nav-64x64.png 1x, /brand/sticky-nav-128x128.png 2x"
+                     width="36" height="36" alt="" aria-hidden="true"
+                     class="brand-mark h-9 w-9" draggable="false">
+                <span>Abhilasha Gulhane</span>
+            </a>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
                 <a href="../index.html#about" class="nav-link text-[#333] hover:text-black">About</a>
                 <a href="../index.html#statement" class="nav-link text-[#333] hover:text-black">Statement</a>
@@ -82,11 +115,11 @@
 
         <div class="mt-10 grid sm:grid-cols-2 gap-6">
             <a href="../index.html?work=mind-garden" class="group block">
-                <img src="../images/collection-1/intimate/intimate-06.jpg" alt="Mind Garden by Abhilasha Gulhane" class="w-full h-auto bg-[#f3efe8]">
+                <img src="../images/collection-1/intimate/intimate-06.jpg" alt="Mind Garden by Abhilasha Gulhane" class="artwork-img w-full h-auto bg-[#f3efe8]" draggable="false">
                 <div class="mt-2 text-sm"><em>Mind Garden</em>, 2026</div>
             </a>
             <a href="../index.html?work=between-worlds" class="group block">
-                <img src="../images/collection-1/intimate/intimate-02.jpg" alt="Between Worlds by Abhilasha Gulhane" class="w-full h-auto bg-[#f3efe8]">
+                <img src="../images/collection-1/intimate/intimate-02.jpg" alt="Between Worlds by Abhilasha Gulhane" class="artwork-img w-full h-auto bg-[#f3efe8]" draggable="false">
                 <div class="mt-2 text-sm"><em>Between Worlds</em>, 2026</div>
             </a>
         </div>
@@ -110,12 +143,20 @@
 
     <footer class="border-t border-[#e8e4dc] py-9">
         <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-y-4 text-sm text-[#666]">
-            <div>© 2026 Abhilasha Gulhane. All rights reserved.</div>
+            <div>© 2026 Abhilasha Gulhane · San Francisco, California · All Rights Reserved</div>
             <div class="flex gap-x-5">
                 <a href="./" class="hover:text-[#222]">All news</a>
                 <a href="../index.html" class="hover:text-[#222]">Back to work</a>
             </div>
         </div>
     </footer>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.closest && e.target.closest('img.artwork-img')) e.preventDefault();
+        });
+        document.addEventListener('dragstart', function (e) {
+            if (e.target.closest && e.target.closest('img.artwork-img')) e.preventDefault();
+        });
+    </script>
 </body>
 </html>

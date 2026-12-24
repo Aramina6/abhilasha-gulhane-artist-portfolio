@@ -3,8 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abhilasha Gulhane — Artist</title>
-    <meta name="description" content="Paintings of mind, nature, and economy by Abhilasha Gulhane. Collection 2026: Metaphor of the Mind: Consciousness, Nature, Innovation. San Francisco.">
+    <title>Abhilasha Gulhane | Visual Artist</title>
+    <meta name="description" content="Contemporary acrylic paintings and custom art commissions for interiors by Abhilasha Gulhane, San Francisco. Collection 2026: Metaphor of the Mind: Thought, Nature, Innovation.">
+    <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#f9f7f4">
+    <link rel="canonical" href="https://abhilashagulhane.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Abhilasha Gulhane">
+    <meta property="og:title" content="Abhilasha Gulhane | Visual Artist">
+    <meta property="og:description" content="Contemporary acrylic paintings and custom art commissions for interiors. Calming earth and water palettes exploring thought, nature, and modern life.">
+    <meta property="og:url" content="https://abhilashagulhane.com/">
+    <meta property="og:image" content="https://abhilashagulhane.com/brand/open-graph-1200x630.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Abhilasha Gulhane, contemporary acrylic paintings, San Francisco">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Abhilasha Gulhane | Visual Artist">
+    <meta name="twitter:description" content="Contemporary acrylic paintings and custom art commissions for interiors. Calming earth and water palettes exploring thought, nature, and modern life.">
+    <meta name="twitter:image" content="https://abhilashagulhane.com/brand/open-graph-1200x630.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -152,12 +173,25 @@
             .vineyard-row-rest { gap: 1.5rem; }
             .vineyard-row-rest > * { width: calc((100% - 4.5rem) / 4); }
         }
+
+        img.artwork-img {
+            -webkit-user-drag: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
     </style>
 </head>
 <body class="bg-[#f9f7f4] text-[#222]">
     <nav class="bg-[#f9f7f4]/95 backdrop-blur border-b border-[#e8e4dc] sticky top-0 z-50">
         <div class="max-w-5xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            <a href="#about" class="serif text-2xl tracking-tight font-bold">Abhilasha Gulhane</a>
+            <a href="#about" class="flex items-center gap-x-2.5 serif text-2xl tracking-tight font-bold" aria-label="Abhilasha Gulhane, home">
+                <img src="/brand/sticky-nav-64x64.png"
+                     srcset="/brand/sticky-nav-64x64.png 1x, /brand/sticky-nav-128x128.png 2x"
+                     width="36" height="36" alt="" aria-hidden="true"
+                     class="brand-mark h-9 w-9" draggable="false">
+                <span>Abhilasha Gulhane</span>
+            </a>
 
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
                 <a href="#about" class="nav-link text-[#333] hover:text-black">About</a>
@@ -316,7 +350,7 @@
             <div class="mb-10">
                 <div class="format-label mb-2">Collection 2026</div>
                 <h2 class="serif text-3xl md:text-[2.35rem] font-semibold tracking-tight leading-tight">
-                    Metaphor of the Mind: Consciousness, Nature, Innovation
+                    Metaphor of the Mind: Thought, Nature, Innovation
                 </h2>
                 <p class="mt-3 max-w-2xl text-[15px] text-[#555] leading-relaxed">
                     A 2026 series in white acrylic line work on deep burgundy and navy grounds — mapping human thought,
@@ -379,9 +413,7 @@
 
     <footer class="border-t border-[#e8e4dc] py-9">
         <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row md:items-center justify-between gap-y-4 text-sm text-[#666]">
-            <div>
-                © 2026 Abhilasha Gulhane. All rights reserved.
-            </div>
+            <div>© 2026 Abhilasha Gulhane · San Francisco, California · All Rights Reserved</div>
             <div class="text-xs text-[#666]">
                 abhilashagulhane111@gmail.com ·
                 <a href="https://www.instagram.com/abhilasha.sfart/" target="_blank" rel="noopener noreferrer" class="hover:text-[#222] transition-colors">@abhilasha.sfart</a>
@@ -410,7 +442,7 @@
             <div class="bg-white shadow-2xl overflow-hidden">
                 <div class="flex flex-col lg:flex-row">
                     <div class="lg:w-3/5 bg-[#111]">
-                        <img id="lightbox-image" class="w-full h-auto max-h-[82vh] object-contain" alt="">
+                        <img id="lightbox-image" class="artwork-img w-full h-auto max-h-[82vh] object-contain" alt="" draggable="false">
                     </div>
                     <div class="lg:w-2/5 p-8 md:p-10 flex flex-col">
                         <div>
@@ -421,7 +453,7 @@
                         </div>
                         <div id="lightbox-onview" class="hidden mt-6 border-t border-[#ece8df] pt-5 text-[13.5px] leading-relaxed text-[#333]"></div>
                         <div id="lightbox-context" class="mt-auto pt-6 text-xs text-[#888]">
-                            Metaphor of the Mind: Consciousness, Nature, Innovation · Collection 2026
+                            Metaphor of the Mind: Thought, Nature, Innovation · Collection 2026
                         </div>
                     </div>
                 </div>
@@ -588,7 +620,8 @@
                                  loading="${eager ? 'eager' : 'lazy'}"
                                  decoding="async"
                                  ${eager ? 'fetchpriority="high"' : ''}
-                                 class="transition-opacity duration-300 group-hover:opacity-95">
+                                 draggable="false"
+                                 class="artwork-img transition-opacity duration-300 group-hover:opacity-95">
                         </div>
                         <div class="px-0.5">
                             <div class="flex justify-between items-baseline gap-3">
@@ -652,7 +685,8 @@
                         <div class="art-frame">
                             <img src="${work.src}" alt="${work.title} by Abhilasha Gulhane"
                                  loading="lazy" decoding="async"
-                                 class="transition-opacity duration-300 group-hover:opacity-95">
+                                 draggable="false"
+                                 class="artwork-img transition-opacity duration-300 group-hover:opacity-95">
                         </div>
                     </div>
                 `;
@@ -672,7 +706,7 @@
             document.getElementById('lightbox-title').textContent = art.title;
             document.getElementById('lightbox-meta').textContent = art.meta || '';
             document.getElementById('lightbox-description').textContent = art.description;
-            document.getElementById('lightbox-context').textContent = art.series || 'Metaphor of the Mind: Consciousness, Nature, Innovation · Collection 2026';
+            document.getElementById('lightbox-context').textContent = art.series || 'Metaphor of the Mind: Thought, Nature, Innovation · Collection 2026';
             const onView = document.getElementById('lightbox-onview');
             onView.replaceChildren();
             if (art.onView) {
@@ -794,6 +828,14 @@
             });
             speechSynthesis.getVoices();
         })();
+    </script>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.closest && e.target.closest('img.artwork-img')) e.preventDefault();
+        });
+        document.addEventListener('dragstart', function (e) {
+            if (e.target.closest && e.target.closest('img.artwork-img')) e.preventDefault();
+        });
     </script>
 </body>
 </html>
