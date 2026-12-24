@@ -51,6 +51,12 @@
             text-transform: uppercase;
             color: #666;
         }
+        img.artwork-img {
+            -webkit-user-drag: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
     </style>
 </head>
 <body class="bg-[#f9f7f4] text-[#222]">
@@ -109,11 +115,11 @@
 
         <div class="mt-10 grid sm:grid-cols-2 gap-6">
             <a href="../index.html?work=mind-garden" class="group block">
-                <img src="../images/collection-1/intimate/intimate-06.jpg" alt="Mind Garden by Abhilasha Gulhane" class="w-full h-auto bg-[#f3efe8]">
+                <img src="../images/collection-1/intimate/intimate-06.jpg" alt="Mind Garden by Abhilasha Gulhane" class="artwork-img w-full h-auto bg-[#f3efe8]" draggable="false">
                 <div class="mt-2 text-sm"><em>Mind Garden</em>, 2026</div>
             </a>
             <a href="../index.html?work=between-worlds" class="group block">
-                <img src="../images/collection-1/intimate/intimate-02.jpg" alt="Between Worlds by Abhilasha Gulhane" class="w-full h-auto bg-[#f3efe8]">
+                <img src="../images/collection-1/intimate/intimate-02.jpg" alt="Between Worlds by Abhilasha Gulhane" class="artwork-img w-full h-auto bg-[#f3efe8]" draggable="false">
                 <div class="mt-2 text-sm"><em>Between Worlds</em>, 2026</div>
             </a>
         </div>
@@ -150,5 +156,13 @@
             </div>
         </div>
     </footer>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.closest && e.target.closest('img.artwork-img')) e.preventDefault();
+        });
+        document.addEventListener('dragstart', function (e) {
+            if (e.target.closest && e.target.closest('img.artwork-img')) e.preventDefault();
+        });
+    </script>
 </body>
 </html>
