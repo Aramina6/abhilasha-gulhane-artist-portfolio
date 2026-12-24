@@ -469,7 +469,8 @@
                 label: 'Horizon Triptych',
                 measure: '12 × 36 in per panel · three panels',
                 note: 'Three separate paintings',
-                layoutClass: 'flex flex-wrap items-start gap-8',
+                align: 'center',
+                layoutClass: 'flex flex-wrap items-start justify-center gap-8',
                 cardWidth: 'calc((100% - 4rem) / 6)',
                 frameRatio: '12 / 36',
                 works: [
@@ -497,8 +498,9 @@
                 id: 'intimate',
                 label: 'Intimate Studies',
                 measure: '18 × 24 in',
-                note: 'Studio-scale format',
-                layoutClass: 'flex flex-wrap items-start gap-8',
+                note: '',
+                align: 'center',
+                layoutClass: 'flex flex-wrap items-start justify-center gap-8',
                 cardWidth: 'calc((100% - 4rem) / 4)',
                 frameRatio: '18 / 24',
                 works: [
@@ -603,15 +605,27 @@
                 `;
             }).join('');
 
-            return `
-                <div id="format-${format.id}" class="mb-12 last:mb-0 scroll-mt-28">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 pb-4 border-b border-[#ece8df]">
+            const centered = format.align === 'center';
+            const note = format.note
+                ? `<div class="text-xs text-[#999]${centered ? ' mt-1' : ''}">${format.note}</div>`
+                : '';
+            const header = centered
+                ? `<div class="mb-5 pb-4 border-b border-[#ece8df] text-center">
+                        <div class="heading-font text-lg text-[#222]">${format.label}</div>
+                        <div class="format-measure mt-0.5">${format.measure}</div>
+                        ${note}
+                   </div>`
+                : `<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 pb-4 border-b border-[#ece8df]">
                         <div>
                             <div class="heading-font text-lg text-[#222]">${format.label}</div>
                             <div class="format-measure mt-0.5">${format.measure}</div>
                         </div>
-                        <div class="text-xs text-[#999]">${format.note}</div>
-                    </div>
+                        ${note}
+                   </div>`;
+
+            return `
+                <div id="format-${format.id}" class="mb-12 last:mb-0 scroll-mt-28">
+                    ${header}
                     <div class="${format.layoutClass || 'grid ' + format.gridClass + ' gap-8'}">
                         ${cards}
                     </div>
