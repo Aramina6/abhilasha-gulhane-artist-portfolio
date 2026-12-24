@@ -1,6 +1,6 @@
 # Abhilasha Gulhane — Artist Portfolio
 
-Public site for **selected work, 2026** only: *Human Mind and Technology Ecosystem*.
+Public site for **selected work, 2026**: *Metaphor of the Mind: Consciousness, Nature, Innovation* and *Wine, Earth, and Gathering*.
 
 Live: https://abhilashagulhane.com  
 GitHub Pages fallback: https://Aramina6.github.io/abhilasha-gulhane-artist-portfolio/
